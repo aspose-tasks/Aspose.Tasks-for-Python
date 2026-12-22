@@ -1,0 +1,22 @@
+"""Find the previous working-day end.
+
+Source: Examples/CSharp/ExCalendar.cs, GetPreviousWorkingDayEnd.
+"""
+from pathlib import Path
+from datetime import datetime
+
+from aspose.tasks import Project
+
+
+def run(output_dir: Path):
+    data_dir = Path(__file__).resolve().parents[2] / "Data"
+    # ExStart
+    project = Project(data_dir / "Project1.mpp")
+    calendar = project.calendars.get_by_uid(1)
+    print(calendar.get_previous_working_day_end(datetime(2020, 4, 10, 13)))
+    # ExEnd
+
+
+if __name__ == "__main__":
+    example = Path(__file__).resolve()
+    run(example.parents[2] / "Output" / example.parent.name / example.stem)

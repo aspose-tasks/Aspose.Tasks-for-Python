@@ -1,0 +1,24 @@
+"""Create a standard calendar.
+
+Source: Examples/CSharp/ExCalendar.cs, MakeStandardCalendar.
+"""
+from pathlib import Path
+from datetime import datetime
+
+from aspose.tasks import Project, Calendar
+
+
+def run(output_dir: Path):
+    # ExStart
+    project = Project()
+    calendar = project.calendars.add("New calendar")
+    Calendar.make_standard_calendar(calendar)
+    for time in calendar.get_working_times(datetime(2020, 4, 8)):
+        print(f"From: {time.from_address}")
+        print(f"To: {time.to}")
+    # ExEnd
+
+
+if __name__ == "__main__":
+    example = Path(__file__).resolve()
+    run(example.parents[2] / "Output" / example.parent.name / example.stem)

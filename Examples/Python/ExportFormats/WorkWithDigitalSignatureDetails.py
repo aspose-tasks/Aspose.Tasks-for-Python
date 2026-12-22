@@ -1,0 +1,34 @@
+"""Configure digital signature details for a PDF/A-1b Gantt chart.
+
+Source: Examples/CSharp/SavingOptions/ExPdfSaveOptions.cs, WorkWithDigitalSignatureDetails.
+"""
+import os
+from pathlib import Path
+from datetime import datetime
+from aspose.tasks import Project
+from aspose.tasks.saving import PdfSaveOptions, PdfDigitalSignatureDetails, PdfDigitalSignatureHashAlgorithm, PdfCompliance
+from aspose.tasks.visualization import PresentationFormat
+
+
+def run(output_dir: Path):
+    # ExStart:WorkWithDigitalSignatureDetails
+    certificate_path = os.environ.get("ASPOSE_TASKS_SIGNING_CERTIFICATE")
+    if not certificate_path:
+        print("Manual example: a signing certificate with a private key is required.")
+        return
+    data_dir = Path(__file__).resolve().parents[2] / "Data"
+    output_dir.mkdir(parents=True, exist_ok=True)
+    # The Python API projects X509Certificate2 as encoded certificate bytes.
+    certificate = bytearray(Path(certificate_path).read_bytes())
+    project = Project(data_dir / "EstimatedMilestoneTasks.mpp")
+    options = PdfSaveOptions()
+    options.digital_signature_details = PdfDigitalSignatureDetails(certificate, "reason", "location", datetime(2019, 1, 1), PdfDigitalSignatureHashAlgorithm.SHA1)
+    options.presentation_format = PresentationFormat.GANTT_CHART
+    options.compliance = PdfCompliance.PDF_A1B
+    project.save(output_dir / "WorkWithDigitalSignatureDetails_out.pdf", options)
+    # ExEnd:WorkWithDigitalSignatureDetails
+
+
+if __name__ == "__main__":
+    example = Path(__file__).resolve()
+    run(example.parents[2] / "Output" / example.parent.name / example.stem)

@@ -1,0 +1,19 @@
+"""Set and read the project's new tasks estimated property.
+
+Source: Examples/CSharp/ExPrj.cs, GetSetNewTasksEstimated.
+"""
+from pathlib import Path
+from aspose.tasks import Project, Prj
+
+
+def run(output_dir: Path):
+    # ExStart
+    project = Project()
+    project[Prj.NEW_TASKS_ESTIMATED] = True
+    print(f"New Tasks Estimated: {project[Prj.NEW_TASKS_ESTIMATED]}")
+    # ExEnd
+
+
+if __name__ == "__main__":
+    example = Path(__file__).resolve()
+    run(example.parents[2] / "Output" / example.parent.name / example.stem)
