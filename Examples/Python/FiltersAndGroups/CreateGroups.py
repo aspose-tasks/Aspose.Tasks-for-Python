@@ -3,10 +3,15 @@
 Source: Examples/CSharp/ExGroup.cs, CreateGroups.
 """
 from pathlib import Path
+import sys
 from aspose.tasks import BackgroundPattern, Field, Group, GroupCriterion, GroupOn, OperationNotSupportedError, Project
 from aspose.tasks.types import Color
 from aspose.tasks.visualization import FontDescriptor, FontStyles
 from aspose.tasks.saving import MPPSaveOptions
+
+# Allow this example to run independently of run_examples.py.
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from system_fonts import DEFAULT_SYSTEM_FONT, CUSTOM_SYSTEM_FONT
 
 
 def run(output_dir: Path):
@@ -20,7 +25,7 @@ def run(output_dir: Path):
         group.show_summary = True
         criterion = GroupCriterion()
         criterion.field = Field.TASK_DURATION1
-        criterion.font = FontDescriptor("Comic Sans MS", 13, FontStyles.ITALIC)
+        criterion.font = FontDescriptor(DEFAULT_SYSTEM_FONT, 13, FontStyles.ITALIC)
         criterion.group_on = GroupOn.DURATION_MINUTES
         criterion.start_at = 5
         criterion.group_interval = 3.0
@@ -28,7 +33,7 @@ def run(output_dir: Path):
         group.group_criteria.append(criterion)
         criterion2 = GroupCriterion()
         criterion2.field = Field.TASK_PERCENT_COMPLETE
-        criterion2.font = FontDescriptor("Bodoni MT", 17, FontStyles.ITALIC | FontStyles.BOLD)
+        criterion2.font = FontDescriptor(CUSTOM_SYSTEM_FONT, 17, FontStyles.ITALIC | FontStyles.BOLD)
         criterion2.group_on = GroupOn.PCT199
         criterion2.pattern = BackgroundPattern.LIGHT_DITHER
         criterion2.cell_color = Color.green
@@ -43,7 +48,7 @@ def run(output_dir: Path):
         group.show_summary = True
         criterion = GroupCriterion()
         criterion.field = Field.RESOURCE_DURATION1
-        criterion.font = FontDescriptor("Comic Sans MS", 11, FontStyles.BOLD)
+        criterion.font = FontDescriptor(DEFAULT_SYSTEM_FONT, 11, FontStyles.BOLD)
         criterion.group_on = GroupOn.DURATION_HOURS
         criterion.start_at = 1
         criterion.group_interval = 2.0
@@ -51,7 +56,7 @@ def run(output_dir: Path):
         group.group_criteria.append(criterion)
         criterion2 = GroupCriterion()
         criterion2.field = Field.RESOURCE_COST
-        criterion2.font = FontDescriptor("Bodoni MT", 12, FontStyles.ITALIC | FontStyles.BOLD)
+        criterion2.font = FontDescriptor(CUSTOM_SYSTEM_FONT, 12, FontStyles.ITALIC | FontStyles.BOLD)
         criterion2.group_on = GroupOn.INTERVAL
         criterion2.start_at = 1.0
         criterion2.group_interval = 10.0

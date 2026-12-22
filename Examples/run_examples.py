@@ -9,7 +9,10 @@ import traceback
 
 
 ROOT = Path(__file__).resolve().parent
-EXAMPLES = sorted((ROOT / "Python").rglob("*.py"))
+EXAMPLES = sorted(
+    path for path in (ROOT / "Python").rglob("*.py")
+    if path != ROOT / "Python" / "system_fonts.py"
+)
 
 
 def find_license(*, require_license=False):

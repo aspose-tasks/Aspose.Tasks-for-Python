@@ -2,39 +2,15 @@
 
 Source: Examples/CSharp/SavingOptions/ExPdfSaveOptions.cs, UseCustomFontFolders.
 """
-import os
-import platform
 from pathlib import Path
+import sys
 from aspose.tasks import Project
 from aspose.tasks.saving import PdfSaveOptions
 from aspose.tasks.visualization import PresentationFormat
 
-
-def get_font_folders():
-    override = os.environ.get("ASPOSE_TASKS_FONT_DIR")
-    if override:
-        return [override]
-
-    system = platform.system()
-    if system == "Windows":
-        folders = [
-            Path(os.environ.get("SystemRoot", r"C:\Windows")) / "Fonts"
-        ]
-    elif system == "Darwin":
-        folders = [
-            Path("/System/Library/Fonts"),
-            Path("/Library/Fonts"),
-            Path.home() / "Library/Fonts",
-        ]
-    else:
-        folders = [
-            Path("/usr/share/fonts"),
-            Path("/usr/local/share/fonts"),
-            Path(os.environ.get("XDG_DATA_HOME") or Path.home() / ".local/share") / "fonts",
-            Path.home() / ".fonts",
-        ]
-
-    return [str(folder) for folder in folders if folder.is_dir()]
+# Allow this example to run independently of run_examples.py.
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from system_fonts import get_font_folders
 
 
 def run(output_dir: Path):

@@ -1,26 +1,28 @@
 # Aspose.Tasks for Python examples
 
-**Work in progress.** The target is Aspose.Tasks for Python 26.12.0 generated with Bridge 0.9.2, not the legacy Python binding.
+These examples target Aspose.Tasks for Python via .NET 26.12.0 and compatible later versions.
 
-- `Python/<topic>/<example>.py`: independent Python translations organized by functional topic. Original C# source identity is recorded in each script and the [translation log](TRANSLATION_LOG.md).
-- `Data/`: original, read-only example input files from the pinned upstream revision.
+- `Python/<topic>/<example>.py`: independent Python translations organized by functional topic. The original C# source reference is recorded in each script.
+- `Data/`: read-only sample project files used by the examples.
 - `Output/<topic>/<example>/`: generated files.
 - `Lic/`: optional local license; ignored by Git.
 
-Use a Python environment containing the candidate Aspose.Tasks wheel:
+Install Aspose.Tasks and run the examples from the repository root:
 
 ```shell
-python -m pip install path/to/aspose_tasks-26.12.0-py3-none-win_amd64.whl
+python -m pip install "aspose-tasks>=26.12.0"
 python Examples/run_examples.py
 ```
 
 Run an example individually:
 
 ```shell
-python Examples/Python/Tasks/CreateNewTask.py
+python -X utf8 Examples/Python/Tasks/CreateNewTask.py
 ```
 
 The runner applies `ASPOSE_TASKS_LICENSE` or discovers a local `*.lic` file in `Examples/Lic/`. If none exists, it runs in evaluation mode. The runner executes the existing examples sequentially and reports failures. Generated files are isolated from the input data.
+
+The runner writes UTF-8 output on every platform. Use `-X utf8` when running individual examples that print non-ASCII text. `UseCustomFontFolders.py` discovers existing standard font directories on Windows, Linux and macOS; set `ASPOSE_TASKS_FONT_DIR` to use a specific directory instead. Suitable fonts must be installed.
 
 The Python API uses `task[Tsk.NAME]`, `project[Prj.START_DATE]`, and the corresponding `Rsc` and `Asn` indexers, standard Python dates, paths and collections. No CLR import or translation runtime is required.
 
@@ -55,6 +57,6 @@ The Python API uses `task[Tsk.NAME]`, `project[Prj.START_DATE]`, and the corresp
 | [UtilitiesAndExceptions](Python/UtilitiesAndExceptions/) | 23 | Conditions, utility algorithms and exception handling. |
 | **Total** | **765** | |
 
-## Translation status
+## Licensing and support
 
-See [Translation log](TRANSLATION_LOG.md) for the current inventory, batch history, test outcomes, and outstanding verification items. This remains a partial translation. `Plugins/` and `Demos/` are excluded.
+Some examples require a valid license or access to external services. See the [licensing documentation](https://docs.aspose.com/tasks/python-net/licensing/) and [support forum](https://forum.aspose.com/c/tasks).

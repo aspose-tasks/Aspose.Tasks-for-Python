@@ -3,10 +3,15 @@
 Source: Examples/CSharp/ExProgressLines.cs, WorkWithProgressLines.
 """
 from pathlib import Path
+import sys
 from aspose.tasks import Project, Prj, OperationNotSupportedError
 from aspose.tasks.saving import SaveFileFormat
 from aspose.tasks.visualization import ProgressLines, DateLabel, FontDescriptor, LinePattern, GanttBarEndShape, RecurringInterval, Interval
 from aspose.tasks.types import Color
+
+# Allow this example to run independently of run_examples.py.
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from system_fonts import DEFAULT_SYSTEM_FONT
 
 
 def run(output_dir: Path):
@@ -26,7 +31,7 @@ def run(output_dir: Path):
         lines.display_at_recurring_intervals = True
         lines.display_selected = True
         lines.is_baseline_plan = False
-        lines.font = FontDescriptor("Arial", 10)
+        lines.font = FontDescriptor(DEFAULT_SYSTEM_FONT, 10)
         lines.line_color = Color.aquamarine
         lines.line_pattern = LinePattern.DASHED
         lines.other_line_color = Color.azure

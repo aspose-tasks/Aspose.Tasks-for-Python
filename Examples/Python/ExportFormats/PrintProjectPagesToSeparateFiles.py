@@ -20,8 +20,6 @@ def run(output_dir: Path):
     options.end_date = project[Prj.FINISH_DATE]
     options.mark_critical_tasks = True
     options.legend_drawing_options = LegendDrawingOptions.NO_LEGEND
-    options.font_settings.default_font_name = "Segoe UI Black"
-    options.font_settings.use_project_default_font = False
     options.page_size = PageSize.LETTER
     gridline = Gridline()
     gridline.gridline_type = GridlineType.GANTT_ROW
